@@ -860,6 +860,7 @@ sub, sup { font-size: .72em; line-height: 0; }
       <a href="#career">Career</a>
       <a href="#honours">Honours</a>
       <a href="#outreach">Presentations</a>
+      <a href="group.html">Group</a>
     </nav>
 
     <div class="actions">
@@ -917,6 +918,12 @@ sub, sup { font-size: .72em; line-height: 0; }
                 <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 5.5v15"></path>
               </svg>
               Publications
+            </a>
+            <a class="btn" href="group.html">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9" cy="8" r="3.2"></circle><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M16 4.8a3.2 3.2 0 0 1 0 6.4M18 14.7c1.9.7 3 2.6 3 5.3"></path>
+              </svg>
+              ML group
             </a>
           </div>
         </div>
@@ -1279,6 +1286,7 @@ sub, sup { font-size: .72em; line-height: 0; }
         <div>
           <h3 class="sub">Current directions</h3>
           <ul class="list">
+            <li><strong>Machine learning for molecular materials</strong> &mdash; my independent group, predicting excited-state properties from structure. <a href="group.html">Group page &rarr;</a></li>
             <li><strong>Deep-blue multiple-resonance emitters</strong> on cyanopyridine and carbonyl scaffolds with narrow emission bands</li>
             <li><strong>Halogen position and vibronic spin&ndash;orbit coupling</strong> in brominated carbazole emitters</li>
             <li><strong>Through-space charge transfer</strong> emitters for sky-blue OLEDs</li>
@@ -1756,7 +1764,7 @@ sub, sup { font-size: .72em; line-height: 0; }
   /* ------------------------- sticky shadow + scroll spy ------------------ */
   var topbar = document.getElementById("topbar");
   var links = Array.prototype.slice.call(nav.querySelectorAll("a"));
-  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  var sections = links.map(function (a) { var href = a.getAttribute("href") || ""; return href.charAt(0) === "#" ? document.querySelector(href) : null; });
   var ticking = false;
 
   function onScroll() {
