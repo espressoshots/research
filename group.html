@@ -818,6 +818,160 @@ sub, sup { font-size: .72em; line-height: 0; }
   .loop li::after { display: none !important; }
   .q-grid, .loop, .base-grid, .team-grid, .join { break-inside: avoid; }
 }
+
+.members-heading { margin-top: 34px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.members { margin-top: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.member { padding: 18px 20px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; box-shadow: none; }
+.member .k { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--accent); }
+.member h4 { font-size: 17px; margin-top: 4px; }
+.member .aff { margin-top: 5px; font-size: 14px; color: var(--text-soft); line-height: 1.5; }
+.avatar.sm { width: 46px; height: 46px; font-size: 17px; }
+
+/* ============================== 9. institute-lab theme ============================== */
+/* Swiss-grid look: white page, black bars, heavy grotesque type, square edges, one blue accent. */
+:root {
+  --sans: "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
+  --serif: "Helvetica Neue", Helvetica, "Nimbus Sans", Arial, sans-serif;
+  --bg: #ffffff;
+  --bg-alt: #f2f2f0;
+  --surface: #ffffff;
+  --border: #d6d6d2;
+  --border-soft: #e6e6e2;
+  --text: #0a0a0a;
+  --text-soft: #2b2b2b;
+  --muted: #666660;
+  --accent: #1d4ed8;
+  --accent-dark: #1e3a8a;
+  --accent-soft: rgba(29, 78, 216, .08);
+  --accent-line: rgba(29, 78, 216, .45);
+  --ink: #0a0a0a;
+  --shadow-sm: none;
+  --shadow: none;
+  --ring: 0 0 0 3px rgba(29, 78, 216, .25);
+  --maxw: 1240px;
+  --radius: 0px;
+}
+[data-theme="dark"] {
+  --bg: #0b0b0b;
+  --bg-alt: #151515;
+  --surface: #111111;
+  --border: #333330;
+  --border-soft: #222220;
+  --text: #f5f5f2;
+  --text-soft: #d8d8d4;
+  --muted: #9a9a94;
+  --accent: #60a5fa;
+  --accent-dark: #93c5fd;
+  --accent-soft: rgba(96, 165, 250, .10);
+  --accent-line: rgba(96, 165, 250, .45);
+  --ink: #000000;
+}
+
+*, *::before, *::after { border-radius: 0 !important; }
+body { font-size: 16.5px; letter-spacing: -.003em; }
+h1, h2, h3, h4 { font-weight: 700; letter-spacing: -.02em; }
+
+/* -- top bar: solid black band -- */
+.topbar, .topbar.scrolled {
+  background: var(--ink); border-bottom: 0; box-shadow: none;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+.topbar-inner { min-height: 56px; }
+.brand { color: #fff; font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+.brand span.mono { background: var(--accent); width: 30px; height: 30px; }
+.nav a { color: #b9b9b4; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 8px 10px; }
+.nav a:hover { color: #fff; background: transparent; }
+.nav a.active { color: #fff; background: transparent; box-shadow: inset 0 -3px 0 var(--accent); }
+.topbar .icon-btn { background: transparent; border-color: #3a3a38; color: #e6e6e2; }
+.topbar .icon-btn:hover { border-color: var(--accent); color: #fff; }
+.nav-toggle { color: #fff; }
+
+/* -- buttons: flat rectangles -- */
+.btn { border: 2px solid var(--text); background: transparent; color: var(--text); font-weight: 700; padding: 10px 18px; letter-spacing: .01em; }
+.btn:hover { border-color: var(--accent); color: var(--accent); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+
+/* -- hero: oversized name over a heavy rule -- */
+.hero { background: var(--bg); padding-top: 64px; padding-bottom: 56px; border-bottom: 6px solid var(--text); }
+.hero::before, .hero::after { display: none !important; }
+.eyebrow { background: transparent; border: 0; padding: 0; color: var(--accent); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.eyebrow .dot { background: var(--accent); width: 10px; height: 10px; box-shadow: none; }
+.hero h1 { font-family: var(--sans); font-size: clamp(46px, 7.6vw, 104px); font-weight: 800; line-height: .94; letter-spacing: -.045em; margin: 18px 0 22px; }
+.hero .role { font-family: var(--sans); font-size: clamp(20px, 2.2vw, 27px); font-weight: 500; line-height: 1.3; letter-spacing: -.015em; color: var(--text); max-width: 30ch; font-style: normal; }
+.hero .lede { color: var(--text-soft); max-width: 62ch; }
+.hero .lede strong { color: var(--text); }
+
+/* -- cards: hairline boxes with a heavy top edge -- */
+.card { background: var(--surface); border: 1px solid var(--border); border-top: 6px solid var(--text); box-shadow: none; }
+.contact { border-top-color: var(--accent); }
+.contact h2 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.chip { border: 1px solid var(--text); background: transparent; color: var(--text); font-weight: 600; }
+
+/* -- sections: numbered, ruled, big headings -- */
+.section { border-top: 0; }
+.section:nth-of-type(even) { background: var(--bg-alt); }
+.section-head { border-top: 3px solid var(--text); padding-top: 18px; align-items: baseline; }
+.section-head h2 { font-size: clamp(34px, 4.6vw, 58px); font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.section-head .num { font-family: var(--sans); color: var(--accent); font-size: 15px; font-weight: 800; letter-spacing: .06em; background: transparent; border: 0; padding: 0; }
+.section-head .aside { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+
+/* -- research themes / figures -- */
+.theme { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--text); box-shadow: none; }
+.theme:hover { border-top-color: var(--accent); }
+.theme-k { color: var(--accent); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.figure { background: var(--surface); border: 1px solid var(--border); border-left: 4px solid var(--accent); }
+.figure dt { font-family: var(--sans); font-weight: 800; letter-spacing: -.03em; }
+.efig { border: 1px solid var(--border); background: var(--surface); }
+
+/* -- publications: big index numbers, ruled list -- */
+.pub { background: transparent; border: 0; border-top: 1px solid var(--text); box-shadow: none; }
+.pub:hover { background: var(--accent-soft); }
+.pub .no { font-family: var(--sans); font-weight: 800; font-size: 28px; color: var(--accent); background: transparent; border: 0; letter-spacing: -.04em; }
+.pub h3 { font-weight: 700; letter-spacing: -.015em; }
+.pub .journal { font-style: italic; color: var(--text); }
+.first-author, .tag { background: var(--text); color: var(--bg); border: 0; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 10.5px; }
+.pub .doi { color: var(--accent); font-weight: 600; }
+
+/* -- timeline, talks, lists -- */
+.entry { border-left: 3px solid var(--text); background: transparent; }
+.entry::before { background: var(--accent) !important; border-color: var(--accent) !important; }
+.entry .period, .talk .period { color: var(--accent); font-weight: 700; letter-spacing: .02em; }
+.talk { background: var(--surface); border: 1px solid var(--border); border-top: 4px solid var(--text); box-shadow: none; }
+.talk-type { background: var(--accent); color: #fff; border: 0; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.list li::before { background: var(--accent); }
+.tool { border: 1px solid var(--text); background: transparent; font-weight: 600; }
+.skill-group h3 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
+
+/* -- footer: black band -- */
+.colophon { background: var(--ink); color: #b9b9b4; border-top: 6px solid var(--accent); }
+.colophon a { color: #fff; }
+.colophon a:hover { color: var(--accent); }
+
+@media print {
+  .topbar { display: none; }
+  .hero { border-bottom-width: 3px; }
+  .section:nth-of-type(even) { background: #fff; }
+}
+.pub .first-author, .pub .venue .first-author, span.first-author { background: var(--text) !important; color: var(--bg) !important; border: 0 !important; }
+.theme, .theme.feature { border-color: var(--border) !important; border-top: 4px solid var(--text) !important; }
+.theme:hover, .theme.feature:hover { border-top-color: var(--accent) !important; }
+.chip.hot { color: #fff; background: var(--accent); border-color: var(--accent); }
+[data-theme="dark"] .btn-primary, [data-theme="dark"] .chip.hot, [data-theme="dark"] .brand span.mono, [data-theme="dark"] .talk-type { color: #06122b; }
+.tag.preparation, .tag.review { background: transparent !important; color: var(--text) !important; border: 1.5px solid var(--text) !important; }
+.tag.preparation.ready { color: var(--accent) !important; border-color: var(--accent) !important; }
+
+/* group-page pieces in the lab theme */
+.q { border-top: 4px solid var(--text) !important; box-shadow: none !important; }
+.q .q-n, .pi .k { color: var(--accent); }
+.q h3, .pi h3, .join h3 { font-family: var(--sans); font-weight: 800; letter-spacing: -.02em; }
+.avatar { background: var(--accent); font-family: var(--sans); font-weight: 800; }
+[data-theme="dark"] .avatar { color: #06122b; }
+.loop li { border-top: 4px solid var(--text); }
+.opening { border-style: solid; border-top: 4px solid var(--text); }
+.opening .tag { background: transparent; color: var(--accent); border: 1.5px solid var(--accent); }
+.join { border-top: 6px solid var(--accent); }
+.g-hero { background: var(--bg) !important; }
 </style>
 </head>
 <body>
@@ -979,7 +1133,7 @@ sub, sup { font-size: .72em; line-height: 0; }
       <div class="section-head">
         <span class="num">04</span>
         <h2>Team</h2>
-        <span class="aside">Principal investigator and open positions</span>
+        <span class="aside">Principal investigator, members and open positions</span>
       </div>
       <div class="team-grid">
         <article class="card pi">
@@ -1011,6 +1165,18 @@ sub, sup { font-size: .72em; line-height: 0; }
             <p>Experimental groups with emitters to test, and ML or cheminformatics researchers who want a real chemistry problem. Remote collaboration is fine.</p>
           </article>
         </div>
+      </div>
+
+      <h3 class="members-heading">Members</h3>
+      <div class="members">
+        <article class="card member">
+          <div class="avatar sm" aria-hidden="true">AD</div>
+          <div>
+            <p class="k">Undergraduate researcher</p>
+            <h4>Abhinob Debnath</h4>
+            <p class="aff">B.Tech, Mechanical Engineering (3rd semester)<br>Golaghat Engineering College, Assam</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
